@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Cuida tus plantas con recordatorios sencillos y consejos hechos para tu jardín."
+        />
+        <meta name="theme-color" content="#f5f7f1" />
+        <title>Brota — tu jardín, a tu ritmo</title>
+        <link rel="stylesheet" href="styles.css" />
+        <script src="app.js" defer></script>
+    </head>
+    <body>
+        <div class="app-shell">
+            <aside class="sidebar" id="sidebar">
+                <a class="brand" href="#" data-view-link="inicio" aria-label="Brota, inicio">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <path d="M16 25V13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                            <path d="M16 17c-7.5 0-11-3.7-11-10 7.3 0 11 3.2 11 10Z" fill="currentColor" opacity=".92" />
+                            <path d="M16 14c0-6.1 3.4-9.2 10-9.2 0 6.7-3.5 10.1-10 10.1" fill="currentColor" opacity=".67" />
+                        </svg>
+                    </span>
+                    <span>brota<span class="brand-period">.</span></span>
+                </a>
+
+                <div class="sidebar-caption">TU ESPACIO</div>
+                <nav class="main-nav" aria-label="Navegación principal">
+                    <button class="nav-link is-active" data-view-link="inicio">
+                        <span class="nav-icon" aria-hidden="true">⌂</span>
+                        <span>Inicio</span>
+                    </button>
+                    <button class="nav-link" data-view-link="plantas">
+                        <span class="nav-icon" aria-hidden="true">♧</span>
+                        <span>Mis plantas</span>
+                        <span class="nav-count" id="plant-count-nav">0</span>
+                    </button>
+                    <button class="nav-link" data-view-link="calendario">
+                        <span class="nav-icon" aria-hidden="true">▦</span>
+                        <span>Calendario</span>
+                    </button>
+                    <button class="nav-link" data-view-link="consejos">
+                        <span class="nav-icon" aria-hidden="true">✳</span>
+                        <span>Guía de cuidados</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-note">
+                    <span class="note-sun" aria-hidden="true">☀</span>
+                    <p>Un poquito de cuidado hace crecer cosas bonitas.</p>
+                    <span>Vas muy bien 🌱</span>
+                </div>
+
+                <div class="sidebar-profile">
+                    <div class="profile-avatar">T</div>
+                    <div>
+                        <strong>Tu jardín</strong>
+                        <span>Un espacio para crecer</span>
+                    </div>
+                    <span class="profile-menu" aria-hidden="true">···</span>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <header class="topbar">
+                    <button
+                        class="icon-button mobile-menu"
+                        id="mobile-menu-button"
+                        aria-label="Abrir navegación"
+                        aria-expanded="false"
+                    >☰</button>
+                    <div class="breadcrumb"><span>Mi espacio</span><span class="breadcrumb-separator">/</span><strong id="breadcrumb-current">Inicio</strong></div>
+                    <div class="topbar-actions">
+                        <span class="today-label" id="today-label"></span>
+                        <button class="button button-primary button-small" data-open-form>
+                            <span aria-hidden="true">＋</span> Añadir planta
+                        </button>
+                    </div>
+                </header>
+
+                <div class="page-wrap">
+                    <section class="view is-visible" id="view-inicio" aria-labelledby="welcome-title">
+                        <div class="welcome-row">
+                            <div>
+                                <p class="eyebrow"><span class="eyebrow-dot"></span> TU RINCÓN VERDE</p>
+                                <h1 id="welcome-title">Hola, <span>amante de las plantas.</span></h1>
+                                <p class="welcome-copy">Un jardín feliz empieza con pequeños cuidados. ¿Cómo va el tuyo hoy?</p>
+                            </div>
+                            <button class="button button-primary" data-open-form>
+                                <span aria-hidden="true">＋</span> Añadir una planta
+                            </button>
+                        </div>
+
+                        <div class="hero-card">
+                            <div class="hero-copy">
+                                <span class="hero-kicker">UN DÍA A LA VEZ</span>
+                                <h2>Tu jardín crece<br />contigo.</h2>
+                                <p>Registra tus plantas, conoce lo que necesitan y celebra cada hoja nueva.</p>
+                                <button class="button button-light" data-view-link="plantas">Ver mis plantas <span aria-hidden="true">→</span></button>
+                            </div>
+                            <div class="hero-art" aria-hidden="true">
+                                <div class="hero-sun"></div>
+                                <div class="hero-leaf leaf-one"></div>
+                                <div class="hero-leaf leaf-two"></div>
+                                <div class="hero-leaf leaf-three"></div>
+                                <div class="hero-leaf leaf-four"></div>
+                                <div class="hero-stem"></div>
+                                <div class="hero-pot"><span></span></div>
+                                <div class="hero-sparkle sparkle-one">✦</div>
+                                <div class="hero-sparkle sparkle-two">✧</div>
+                            </div>
+                            <div class="hero-decoration hero-decoration-one"></div>
+                            <div class="hero-decoration hero-decoration-two"></div>
+                        </div>
+
+                        <div class="stats-grid" id="stats-grid"></div>
+
+                        <section class="section-block" aria-labelledby="plants-section-title">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="eyebrow">HECHAS PARA TU HOGAR</p>
+                                    <h2 id="plants-section-title">Tus plantas</h2>
+                                </div>
+                                <button class="text-button" data-view-link="plantas">Ver todas <span aria-hidden="true">→</span></button>
+                            </div>
+                            <div class="plant-grid" id="home-plant-grid"></div>
+                        </section>
+
+                        <section class="section-block care-strip" aria-label="Próximo cuidado">
+                            <div class="care-strip-icon" aria-hidden="true">💧</div>
+                            <div class="care-strip-copy">
+                                <span class="eyebrow">UN RECORDATORIO AMABLE</span>
+                                <strong id="home-care-title">Tu próximo cuidado</strong>
+                                <span id="home-care-description"></span>
+                            </div>
+                            <button class="text-button" data-view-link="calendario">Abrir calendario <span aria-hidden="true">→</span></button>
+                        </section>
+                    </section>
+
+                    <section class="view" id="view-plantas" aria-labelledby="all-plants-title" hidden>
+                        <div class="page-heading">
+                            <div>
+                                <p class="eyebrow">TU COLECCIÓN</p>
+                                <h1 id="all-plants-title">Mis plantas</h1>
+                                <p class="welcome-copy">Cada planta tiene su propio ritmo. Aquí puedes acompañarlo.</p>
+                            </div>
+                            <button class="button button-primary" data-open-form><span aria-hidden="true">＋</span> Añadir planta</button>
+                        </div>
+                        <div class="plant-toolbar">
+                            <label class="search-field">
+                                <span aria-hidden="true">⌕</span>
+                                <span class="sr-only">Buscar plantas</span>
+                                <input id="plant-search" type="search" placeholder="Buscar una planta..." autocomplete="off" />
+                            </label>
+                            <div class="filter-group" role="group" aria-label="Filtrar plantas">
+                                <button class="filter-button is-selected" data-filter="todas">Todas</button>
+                                <button class="filter-button" data-filter="regar">Necesitan agua</button>
+                            </div>
+                        </div>
+                        <div class="plant-grid plant-grid-all" id="all-plant-grid"></div>
+                    </section>
+
+                    <section class="view" id="view-calendario" aria-labelledby="calendar-title" hidden>
+                        <div class="page-heading">
+                            <div>
+                                <p class="eyebrow">A SU PROPIO RITMO</p>
+                                <h1 id="calendar-title">Calendario de cuidados</h1>
+                                <p class="welcome-copy">Un vistazo tranquilo a lo que tus plantas necesitan.</p>
+                            </div>
+                        </div>
+                        <div class="calendar-layout">
+                            <section class="panel calendar-panel" aria-label="Calendario mensual">
+                                <div class="calendar-toolbar">
+                                    <button class="icon-button" id="previous-month" aria-label="Mes anterior">‹</button>
+                                    <h2 id="calendar-month-label"></h2>
+                                    <button class="icon-button" id="next-month" aria-label="Mes siguiente">›</button>
+                                </div>
+                                <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+                                    <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+                                </div>
+                                <div class="calendar-grid" id="calendar-days"></div>
+                                <div class="calendar-legend"><span class="legend-dot"></span> Día de riego <span class="legend-today"></span> Hoy</div>
+                            </section>
+                            <aside class="panel day-panel" aria-live="polite">
+                                <p class="eyebrow">TU PLAN DEL DÍA</p>
+                                <h2 id="selected-day-label"></h2>
+                                <div id="day-task-list"></div>
+                            </aside>
+                        </div>
+                    </section>
+
+                    <section class="view" id="view-consejos" aria-labelledby="tips-title" hidden>
+                        <div class="page-heading">
+                            <div>
+                                <p class="eyebrow">UN POCO DE INSPIRACIÓN</p>
+                                <h1 id="tips-title">Guía de cuidados</h1>
+                                <p class="welcome-copy">Ideas sencillas para que tus plantas se sientan en casa.</p>
+                            </div>
+                        </div>
+                        <div class="tip-category-toolbar" id="tip-categories" role="group" aria-label="Filtrar consejos por categoría"></div>
+                        <div class="tips-grid" id="tips-grid"></div>
+                        <p class="tips-note">Los consejos son orientativos: revisa la tierra, la estación y las necesidades particulares de cada planta antes de cambiar sus cuidados. 🌱</p>
+                    </section>
+                </div>
+            </main>
+        </div>
+
+        <div class="modal-backdrop" id="plant-modal" hidden>
+            <section class="plant-dialog" role="dialog" aria-modal="true" aria-labelledby="form-title" aria-describedby="form-description">
+                <div class="dialog-header">
+                    <div>
+                        <p class="eyebrow">UNA NUEVA COMPAÑERA</p>
+                        <h2 id="form-title">Añadir una planta</h2>
+                        <p id="form-description">Cuéntanos un poquito sobre ella.</p>
+                    </div>
+                    <button class="icon-button dialog-close" id="close-modal" aria-label="Cerrar formulario">×</button>
+                </div>
+                <form id="plant-form">
+                    <input type="hidden" id="plant-id" />
+                    <div class="photo-upload-area">
+                        <label class="photo-dropzone" for="plant-photo">
+                            <img id="photo-preview" alt="Vista previa de la planta" hidden />
+                            <span class="upload-placeholder" id="upload-placeholder">
+                                <span class="upload-icon" aria-hidden="true">＋</span>
+                                <strong>Elige una foto de tu planta</strong>
+                                <span>JPG, PNG o WEBP · hasta 10 MB</span>
+                            </span>
+                            <span class="photo-change-label" id="photo-change-label" hidden>Cambiar foto</span>
+                        </label>
+                        <input id="plant-photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="sr-only" />
+                        <div class="photo-helper">
+                            <span class="helper-sparkle" aria-hidden="true">✳</span>
+                            <div class="photo-helper-copy">
+                                <strong>¿No estás segura del tipo de planta?</strong>
+                                <p>Si lo necesitas, pide sugerencias opcionales a partir de la foto.</p>
+                                <button class="button button-suggestion" type="button" id="analyze-photo" disabled>
+                                    Sugerir tipo y cuidados
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="photo-suggestions" id="photo-suggestions" hidden aria-live="polite">
+                        <div class="suggestion-heading">
+                            <span class="suggestion-badge">✦ LECTURA VISUAL</span>
+                            <span class="suggestion-confidence">Orientativa</span>
+                        </div>
+                        <p class="suggestion-observation" id="suggestion-observation"></p>
+                        <div class="suggestion-chips" id="suggestion-chips"></div>
+                        <p class="privacy-note"><span aria-hidden="true">🔒</span> Tu foto se analiza en este dispositivo; no se envía a ningún servidor. Revisa las sugerencias antes de guardarlas.</p>
+                        <button class="button button-suggestion" type="button" id="apply-suggestions">Completar con estas sugerencias <span aria-hidden="true">→</span></button>
+                    </div>
+
+                    <div class="form-grid">
+                        <label class="form-field form-field-wide">
+                            <span>Nombre o apodo <span class="required-mark">*</span></span>
+                            <input id="plant-name" name="name" type="text" placeholder="Ej. Monstera de la sala" maxlength="60" required />
+                        </label>
+                        <label class="form-field form-field-wide">
+                            <span>Tipo de planta</span>
+                            <select id="plant-type" name="type">
+                                <option value="Planta de follaje">Planta de follaje</option>
+                                <option value="Suculenta">Suculenta</option>
+                                <option value="Cactus">Cactus</option>
+                                <option value="Orquídea">Orquídea</option>
+                                <option value="Planta ornamental">Planta ornamental</option>
+                                <option value="Otra">Otra</option>
+                            </select>
+                        </label>
+                        <label class="form-field">
+                            <span>Tipo de luz</span>
+                            <select id="plant-light" name="light">
+                                <option value="Luz indirecta">Luz indirecta</option>
+                                <option value="Luz brillante">Luz brillante</option>
+                                <option value="Sol directo">Sol directo</option>
+                                <option value="Poca luz">Poca luz</option>
+                            </select>
+                        </label>
+                        <label class="form-field">
+                            <span>Frecuencia de riego</span>
+                            <select id="plant-frequency" name="frequency">
+                                <option value="3">Cada 3 días</option>
+                                <option value="5">Cada 5 días</option>
+                                <option value="7" selected>Cada 7 días</option>
+                                <option value="10">Cada 10 días</option>
+                                <option value="14">Cada 14 días</option>
+                                <option value="21">Cada 3 semanas</option>
+                            </select>
+                        </label>
+                        <label class="form-field form-field-wide">
+                            <span>Último riego</span>
+                            <input id="plant-last-watered" name="lastWatered" type="date" />
+                        </label>
+                    </div>
+                    <div class="form-error" id="form-error" role="alert" hidden></div>
+                    <div class="dialog-actions">
+                        <button class="button button-quiet" type="button" id="cancel-form">Cancelar</button>
+                        <button class="button button-danger" type="button" id="delete-plant" hidden>Eliminar</button>
+                        <button class="button button-primary" type="submit" id="save-plant-button">Guardar planta</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <div class="modal-backdrop" id="plant-detail-modal" hidden>
+            <section class="plant-dialog plant-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-name">
+                <div class="dialog-header">
+                    <div>
+                        <p class="eyebrow">UNA DE TUS COMPAÑERAS</p>
+                        <h2 id="detail-name"></h2>
+                        <p id="detail-subtitle"></p>
+                    </div>
+                    <button class="icon-button dialog-close" id="close-detail-modal" aria-label="Cerrar información">×</button>
+                </div>
+                <div class="detail-profile">
+                    <div class="detail-photo" id="detail-photo" aria-hidden="true"></div>
+                    <p>La ficha de cuidados de <strong id="detail-profile-name"></strong></p>
+                </div>
+                <div class="detail-status" id="detail-status"></div>
+                <div class="detail-facts">
+                    <div class="detail-fact">
+                        <span>Tipo de planta</span>
+                        <strong id="detail-type"></strong>
+                    </div>
+                    <div class="detail-fact">
+                        <span>Tipo de luz</span>
+                        <strong id="detail-light"></strong>
+                    </div>
+                    <div class="detail-fact">
+                        <span>Frecuencia de riego</span>
+                        <strong id="detail-frequency"></strong>
+                    </div>
+                    <div class="detail-fact">
+                        <span>Último riego</span>
+                        <strong id="detail-last-watered"></strong>
+                    </div>
+                    <div class="detail-fact detail-fact-wide">
+                        <span>Próximo riego</span>
+                        <strong id="detail-next-watered"></strong>
+                    </div>
+                </div>
+                <div class="detail-actions">
+                    <button class="button button-quiet" type="button" id="edit-from-details">Editar información</button>
+                    <button class="button button-primary" type="button" id="water-from-details">Marcar riego</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+        <div class="mobile-scrim" id="mobile-scrim" hidden></div>
+    </body>
+</html>
